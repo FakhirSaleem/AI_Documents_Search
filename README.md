@@ -1,91 +1,81 @@
 # AI-Powered Semantic Document Search & Question Answering System
 
+A web-based application that allows users to upload text documents and ask questions about their content.
+
+The system uses semantic search to find information based on meaning rather than exact word matching.
+
+**Find relevant information, even when the exact words are different.**
+
 ## Development Journey
 
-Want to see how this project was developed step by step?
+To learn how the project was developed step by step, see:
 
-[View the Development Journey →](DEVELOPMENT.md)
-
-## Overview
-
-The **AI-Powered Semantic Document Search & Question Answering System** is a web-based application that allows users to upload text documents and ask questions about their content.
-
-Instead of relying only on exact keyword matching, the system uses **semantic search** to find information based on meaning.
-
-> **Find relevant information, even when the exact words are different.**
-
-The system combines document processing, embeddings, vector search, reranking, and Retrieval-Augmented Generation (RAG) to produce answers based on the uploaded documents.
+[View Development Journey](DEVELOPMENT.md)
 
 ## Features
 
-* Upload multiple `.txt` documents
-* Automatically process newly uploaded documents
-* Semantic document search
-* Question answering using RAG
-* Relevant source retrieval
-* Similarity and reranking scores
-* Display retrieved text used for answering
-* Conversation history for follow-up questions
-* Persistent list of uploaded documents
-* Web-based interface using Flask, HTML, CSS, and JavaScript
+- Upload multiple `.txt` documents.
+- Automatically process uploaded documents.
+- Search documents based on meaning.
+- Ask questions using Retrieval-Augmented Generation (RAG).
+- Retrieve relevant information from documents.
+- Rerank search results.
+- Display answers with their sources.
+- Show similarity and reranking scores.
+- Support follow-up questions using conversation history.
+- View the list of uploaded documents.
 
 ## Technologies Used
 
-### Backend
+**Backend**
+- Python
+- Flask
 
-* Python
-* Flask
+**AI and Machine Learning**
+- Sentence Transformers
+- Transformers
+- PyTorch
+- NumPy
+- Scikit-learn
 
-### Natural Language Processing & Machine Learning
+**Frontend**
+- HTML
+- CSS
+- JavaScript
 
-* Sentence Transformers
-* Transformers
-* Scikit-learn
-* NLTK
-* NumPy
-* PyTorch
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
-
-### AI / RAG Components
-
-* Text chunking
-* Text embeddings
-* Vector similarity search
-* Reranking
-* Query rewriting
-* Retrieval-Augmented Generation (RAG)
+**AI Components**
+- Text chunking
+- Text embeddings
+- Semantic search
+- Vector similarity
+- Reranking
+- Query rewriting
+- Retrieval-Augmented Generation (RAG)
 
 ## How It Works
-
-The general workflow is:
 
 ```text
 User uploads documents
         ↓
-Documents are saved
+Documents are saved and read
         ↓
 Documents are divided into chunks
         ↓
 Chunks are converted into embeddings
         ↓
-Embeddings are stored in the vector store
+Embeddings are stored
         ↓
 User asks a question
         ↓
-Question is converted into an embedding
+Question embedding is generated
         ↓
 Relevant chunks are retrieved
         ↓
-Retrieved chunks are reranked
+Chunks are reranked
         ↓
-RAG generates an answer
+LLM generates an answer
         ↓
-Answer + sources are displayed
+Answer and sources are displayed
 ```
 
 ## Project Structure
@@ -94,10 +84,7 @@ Answer + sources are displayed
 AI_Document_Search/
 │
 ├── backend/
-│   ├── app.py
-│   └── static/
-│       ├── style.css
-│       └── script.js
+│   └── app.py
 │
 ├── data/
 │   ├── datascience.txt
@@ -105,32 +92,23 @@ AI_Document_Search/
 │   └── python.txt
 │
 ├── src/
-│   ├── chunk_search.py
-│   ├── chunking.py
-│   ├── chunks_embedding.py
-│   ├── document_dataframe.py
 │   ├── document_reader.py
-│   ├── documents_analytics.py
+│   ├── chunking.py
 │   ├── embedding.py
-│   ├── evaluation.py
-│   ├── hybrid_search.py
-│   ├── index.py
-│   ├── llm.py
-│   ├── nlp_processor.py
+│   ├── chunks_embedding.py
+│   ├── vector_store.py
+│   ├── chunk_search.py
+│   ├── reranker.py
 │   ├── quer_rewriter.py
 │   ├── rag.py
-│   ├── ranking.py
-│   ├── reranker.py
-│   ├── search.py
-│   ├── semantic_search.py
-│   ├── text_processor.py
-│   ├── tfidf_search.py
-│   ├── vector_store.py
-│   ├── visualization.py
-│   └── word_analysis.py
+│   └── llm.py
 │
 ├── templates/
 │   └── index.html
+│
+├── static/
+│   ├── style.css
+│   └── script.js
 │
 ├── main.py
 ├── requirements.txt
@@ -139,24 +117,22 @@ AI_Document_Search/
 └── DEVELOPMENT.md
 ```
 
-> Some files in `src/` were created during the learning and experimentation stages of the project. Not every file is required by the final web application. See [DEVELOPMENT.md](DEVELOPMENT.md) for a detailed explanation of the development process and the distinction between experimental and application components.
-
 ## Installation
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git https://github.com/FakhirSaleem/AI_Documents_Search.git
+git clone https://github.com/FakhirSaleem/AI_Documents_Search.git
 cd AI_Document_Search
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate the Virtual Environment
 
 **Windows:**
 
@@ -164,84 +140,73 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
+### 5. Install and Run Ollama
+
+The application uses Ollama to run the LLM locally.
+
+Install Ollama and download the required model:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Make sure Ollama is running before starting the application.
+
 ## Running the Application
 
-Start the Flask application with:
+Start the Flask application:
 
 ```bash
 python -m backend.app
 ```
 
-The application will run locally at:
+Open the following address in your browser:
 
 ```text
 http://127.0.0.1:5000
 ```
-
-Open this address in your browser.
 
 ## Using the Application
 
 ### Upload Documents
 
 1. Select one or more `.txt` files.
-2. Click **Upload**.
-3. The documents are processed and added to the system.
-4. Uploaded document names appear in the Documents List.
+2. Click the **Upload** button.
+3. The system reads and processes the documents.
+4. Uploaded documents appear in the Documents List.
 
 ### Ask Questions
 
-Enter a question about the uploaded documents and click **Ask**.
+1. Enter a question about your uploaded documents.
+2. Click the **Ask** button.
+3. The system searches for relevant information.
+4. The LLM generates an answer using the retrieved information.
 
-The system retrieves relevant information and displays:
+The application displays:
+- Generated answer
+- Source document
+- Chunk information
+- Similarity score
+- Reranking score
+- Retrieved text
 
-* The generated answer
-* Source document
-* Chunk information
-* Similarity score
-* Reranking score
-* Retrieved text
+## Project Purpose
 
-## Example
+This project demonstrates how different technologies work together:
 
-A user could upload a document containing information about Python and ask:
+- Python Programming
+- Data Structures and Algorithms
+- Natural Language Processing
+- Machine Learning
+- Generative AI
+- Semantic Search
+- Retrieval-Augmented Generation
+- Web Development
 
-```text
-What is Python used for?
-```
-
-The system searches the document collection based on semantic similarity and retrieves relevant information before generating the answer.
-
-## Purpose
-
-This project demonstrates the integration of:
-
-* Python programming
-* Data Structures and Algorithms
-* Natural Language Processing
-* Machine Learning
-* Generative AI
-* Retrieval-Augmented Generation
-* Vector search
-* Web development
-
-The goal is to build a practical AI application that can search and answer questions from user-provided documents.
-
-## Future Improvements
-
-Possible future improvements include:
-
-* Support for PDF and DOCX documents
-* Document deletion
-* Better duplicate-file handling
-* User authentication
-* Improved conversation management
-* More advanced vector databases
-* Additional LLM providers
-* Deployment to a cloud platform
+The main goal is to build a practical AI application that can understand questions and find relevant information from uploaded documents.

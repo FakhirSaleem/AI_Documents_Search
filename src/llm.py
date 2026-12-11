@@ -21,13 +21,17 @@ Previous Answer:{answer}
         messages=[
             {
                 "role":"user",
-                "content":f"""
-Answer the question using the context below and the conversation history to understand references such as "it", "they", or "this".
-Do not use any outside knowledge. Answer the question using only the provided context and conversation history.
+                "content": f"""
+Answer the current question using only the provided context.
+
+Use conversation history only to resolve references such as "it", "they", or "this".
+Never use previous assistant answers as evidence or as facts for the current answer.
+Do not carry over numbers, calculations, or assumptions from previous questions unless the current question explicitly refers to them.
+
+Do not use any outside knowledge.
 
 If the answer is not supported by the provided context, say exactly:
 "I don't know based on the provided documents."
-
 
 
 CITATION RULES:
@@ -70,14 +74,21 @@ CITATION RULES:
 
 15. The citation number must exactly match the source number in the context.
 
+16. Treat the current question as the main task. Do not answer an earlier question again.
+
+17. Do not assume that numerical values mentioned in conversation history apply to the current question.
+
+18. If the context supports only part of the answer, answer only that supported part. Do not fill missing details using previous answers or assumptions.
+
 
 Example of correct formatting:
 Python is a programming language. [1]
 Python is easy to learn. [1]
 Python is commonly used in data science. [1] [2]
 
+
 Conversation History:
-{history_text}
+No previous conversation history.
 
 Context:
 {context}

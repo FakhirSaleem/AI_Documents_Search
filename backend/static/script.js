@@ -19,7 +19,7 @@ async function askQuestion(){
     answediv.textContent="Searching Documents and Getting Answers.......";
     sourcesdiv.innerHTML="";
 
-    const button=document.querySelector("button");
+    const button=document.getElementById("ask_button");
     button.disabled=true;
     button.textContent="Searching...";
 
@@ -96,13 +96,13 @@ async function askQuestion(){
         }
 
     }catch (error){
-        answediv.textContent="Something went Wrong...!";
+        answediv.textContent=error.message;
         console.error(error);
 
     } finally{
 
         button.disabled=false;
-        button.textContent="Ask";
+        button.textContent="Search";
 
     }
     
@@ -134,10 +134,11 @@ document.getElementById("upload_form").addEventListener("submit",async function(
 
     event.preventDefault();
 
-    const fileinput=document.getElementById("documents")
-    const status=document.getElementById("upload_status")
+    const fileinput=document.getElementById("documents");
+    const status=document.getElementById("upload_status");
+    const upload_button=document.getElementById("upload_button");
 
-    const files=fileinput.files
+    const files=fileinput.files;
 
 
     if(files.length===0){
@@ -155,10 +156,13 @@ document.getElementById("upload_form").addEventListener("submit",async function(
     const formdata= new FormData()
 
     for (const file of files){
-        formdata.append("documents",file)
+        formdata.append("documents",file);
     }
 
     status.textContent=`Uploading ${files.length} Documents`
+
+    upload_button.disabled=true;
+    upload_button.textContent="Uploading...."
 
     try{
         const response = await fetch("/upload",
@@ -183,6 +187,9 @@ document.getElementById("upload_form").addEventListener("submit",async function(
     }catch(error){
         status.textContent=error.message;
 
+    }finally {
+        upload_button.disabled=false;
+        upload_button.textContent="Upload"
     }
 
     
@@ -220,7 +227,7 @@ async function loaddocuments() {
         documentslist.textContent="Could not load Documents..!";
         console.error(error);
 
-    };
+    }
     
 };
 
