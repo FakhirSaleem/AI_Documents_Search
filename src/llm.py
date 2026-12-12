@@ -88,7 +88,7 @@ Python is commonly used in data science. [1] [2]
 
 
 Conversation History:
-No previous conversation history.
+{history_text if history_text else "No previous conversation history."}
 
 Context:
 {context}

@@ -8,6 +8,18 @@ from src.rag import Question_Answer
 from src.vector_store import load_vector_store,save_vector_store,create_hashes,split_documents,get_unchanged_chunks,vector_store_path
 
 
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+
+
+
 
 CANDIDATE_K=10
 FINAL_K=3
@@ -33,7 +45,7 @@ def initialize_rag():
         embeddings,chunk_texts,chunk_info,chunk_ids,documents_hashes=load_vector_store()
 
         if current_hashes==documents_hashes:
-                print("Loaded existing Vector Store")
+                logger.info("Loaded existing Vector Store")
 
         else:
             unchanged,changed=split_documents(documents,documents_hashes,current_hashes)
@@ -77,13 +89,13 @@ def initialize_rag():
 
             save_vector_store(embeddings,chunk_texts,chunk_info,chunk_ids,current_hashes)
 
-            print("Document changed, New Embeddings have been Saved")    
+            logger.info("Document changed, New Embeddings have been Saved")    
 
 
     else:
         embeddings,chunk_texts,chunk_info,chunk_ids=chunks_embedding(model,chunks)
         save_vector_store(embeddings,chunk_texts,chunk_info,chunk_ids,current_hashes)
-        print("New Embeddings have been Saved")
+        logger.info("New Embeddings have been Saved")
 
 
     return embeddings,chunk_texts,chunk_info,chunk_ids         

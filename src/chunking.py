@@ -1,23 +1,24 @@
-def chunk_text(text,chunk_size=50,ovelapping=3):
-    words=text.split()
-    chunks=[]
-    start=0
+def chunk_text(text, chunk_size=50, overlap=3):
 
-    while start<len(words):
-        end=start+chunk_size
+    if chunk_size <= 0:
+        raise ValueError("Chunk size must be greater than zero")
 
-        if ovelapping>=chunk_size:
-            print("Overlap must be samller than chunk size")
+    if overlap < 0 or overlap >= chunk_size:
+        raise ValueError("Overlap must be smaller than chunk size")
 
+    words = text.split()
+    chunks = []
+    start = 0
 
-        chunk=" ".join(words[start:end])
+    while start < len(words):
+
+        end = start + chunk_size
+
+        chunk = " ".join(words[start:end])
         chunks.append(chunk)
 
-        start+=chunk_size-ovelapping
+        start += chunk_size - overlap
 
-    
-    return chunks    
-
-
+    return chunks
 
 

@@ -9,11 +9,18 @@ import json
 
 app=Flask(__name__,template_folder="../templates")
 
+# Upload size limit: 10 MB
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
+
 
 base_folder=Path(__file__).resolve().parent.parent
+
 Upload_Folder=base_folder/"data"
+Upload_Folder.mkdir(parents=True, exist_ok=True)
+
 app.config["UPLOAD_FOLDER"]=Upload_Folder
 UPLOADED_DOCUMENTS_FILE= base_folder/"uploaded_documents.json"
+
 
 if not UPLOADED_DOCUMENTS_FILE.exists():
     with open(UPLOADED_DOCUMENTS_FILE,"w") as file:
@@ -89,22 +96,64 @@ def upload():
                 "error": "Only .txt files are allowed."
             }), 400
 
-    uploaded_files = []
 
-    for file in files:
+    # Check for duplicate filenames
 
-        filename = secure_filename(file.filename)
+    existing_files = set(os.listdir(app.config["UPLOAD_FOLDER"]))
 
-        if not filename:
+    new_filenames = [
+        secure_filename(file.filename)
+        for file in files
+    ]
+
+    if "" in new_filenames:
+        return jsonify({
+            "error": "Invalid filename."
+        }), 400
+
+    if len(new_filenames) != len(set(new_filenames)):
+        return jsonify({
+            "error": "Duplicate filenames in selected files."
+        }), 400
+
+    for filename in new_filenames:
+
+        if filename in existing_files:
             return jsonify({
-                "error": "Invalid filename."
+                "error": f"{filename} already exists."
             }), 400
 
-        file.save(
-            os.path.join(app.config["UPLOAD_FOLDER"], filename)
-        )
+    uploaded_files = []
 
-        uploaded_files.append(filename)
+    try:
+        for file in files:
+
+            filename = secure_filename(file.filename)
+
+            if not filename:
+                raise ValueError("Invalid filename")
+
+            file.save(
+                os.path.join(app.config["UPLOAD_FOLDER"], filename)
+            )
+
+            uploaded_files.append(filename)
+
+    except Exception as error:
+
+        for filename in uploaded_files:
+
+            filepath = os.path.join(
+                app.config["UPLOAD_FOLDER"],
+                filename
+            )
+
+            if os.path.exists(filepath):
+                os.remove(filepath)
+
+        return jsonify({
+            "error": f"Upload failed: {str(error)}"
+        }), 500
 
 
 
