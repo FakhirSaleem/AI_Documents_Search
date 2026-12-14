@@ -41,17 +41,22 @@ async function askQuestion(){
                 query : query
             })
             });
-
-
-
-        if (!response.ok){
-            throw new Error("Server Error");
+        
+            
+        if (response.status === 401) {
+            window.location.href = "/login";
+            return;
         }
 
 
 
         const data = await response.json();
 
+        if (!response.ok){
+            throw new Error(data.error || "Server Error");
+        }
+
+        
         sourcecount.textContent=`(${data.sources.length})`;
          
         // console.log(data);
@@ -172,6 +177,15 @@ document.getElementById("upload_form").addEventListener("submit",async function(
             }
         );
 
+
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            return;
+        }        
+
+
+
         const data= await response.json();
 
         if(!response.ok){
@@ -199,36 +213,137 @@ document.getElementById("upload_form").addEventListener("submit",async function(
 
 
 
+
 async function loaddocuments() {
 
-    const documentslist=document.getElementById("documents_list");
+    const documentslist = document.getElementById("documents_list");
 
-    try{
+    try {
+
         const response = await fetch("/documents");
 
-        if (!response.ok){
-            throw new Error("Failed to load Documents");
-        };
-
-        const data=await response.json();
-
-        documentslist.innerHTML="";
-
-        if (data.documents.length === 0){
-            documentslist.textContent="No documents uploaded";
-            return ;
+        if (response.status === 401) {
+            window.location.href = "/login";
+            return;
         }
 
-        documentslist.textContent=data.documents.join("\n");
+        if (!response.ok) {
+            throw new Error("Failed to load Documents");
+        }
 
+        const data = await response.json();
 
-    }catch(error){
+        documentslist.innerHTML = "";
 
-        documentslist.textContent="Could not load Documents..!";
+        if (data.documents.length === 0) {
+            documentslist.textContent = "No documents uploaded";
+            return;
+        }
+
+        data.documents.forEach(filename => {
+
+            // Create document row
+            const documentItem = document.createElement("div");
+            documentItem.className = "document-item";
+
+            // Create filename element
+            const documentName = document.createElement("span");
+            documentName.className = "document-name";
+            documentName.textContent = filename;
+
+            // Create delete button
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-document-button";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", () => {
+                deleteDocument(filename, deleteButton);
+            });
+
+            // Add elements to document row
+            documentItem.appendChild(documentName);
+            documentItem.appendChild(deleteButton);
+
+            documentslist.appendChild(documentItem);
+
+        });
+
+    } catch (error) {
+
+        documentslist.textContent = "Could not load Documents..!";
         console.error(error);
 
     }
-    
+
 };
+
+
+
+
+
+async function deleteDocument(filename, button) {
+
+    const confirmDelete = confirm(
+        `Are you sure you want to delete ${filename}?`
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    const status = document.getElementById("upload_status");
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+
+        const response = await fetch("/documents", {
+
+            method: "DELETE",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                filename: filename
+            })
+
+        });
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Delete failed");
+        }
+
+        status.textContent = data.message;
+
+        // Refresh document list
+        await loaddocuments();
+
+    } catch (error) {
+
+        status.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Delete";
+
+    }
+
+}
+
+
+
+
 
 loaddocuments();

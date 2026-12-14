@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>Login</h1>
+
+        <p>Login to AI Document Search.</p>
+
+
+        {% if error %}
+
+            <p class="register-error">{{ error }}</p>
+
+        {% endif %}
+
+
+        {% if request.args.get('success') %}
+
+            <p class="register-success">
+                Account created successfully. Please log in.
+            </p>
+
+        {% endif %}
+
+
+        <form action="{{ url_for('login') }}" method="POST">
+
+            <label for="username_or_email">
+                Username or Email
+            </label>
+
+            <input
+                type="text"
+                id="username_or_email"
+                name="username_or_email"
+                placeholder="Enter username or email"
+                required
+            >
+
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+
+            <button type="submit">Login</button>
+
+        </form>
+
+
+        <a href="{{ url_for('register') }}">
+            Create a new account
+        </a>
+
+    </div>
+
+</body>
+
+</html>

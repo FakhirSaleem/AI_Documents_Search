@@ -1098,6 +1098,116 @@ footer p {
 }
 
 
+
+
+
+/* ---------- Document Items ---------- */
+
+.document-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e9e0d6;
+}
+
+.document-item:last-child {
+    border-bottom: none;
+}
+
+.document-name {
+    overflow-wrap: anywhere;
+}
+
+.delete-document-button {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: #f3e4df;
+    color: #8b3e32;
+    font-size: 11px;
+}
+
+.delete-document-button:hover {
+    background: #ead3cb;
+}
+
+.delete-document-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+
+
+
+
+/* Registration Page */
+
+.register-container {
+    width: 350px;
+    max-width: calc(100% - 40px);
+    margin: 60px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.register-container h1 {
+    text-align: center;
+}
+
+.register-container p {
+    text-align: center;
+}
+
+.register-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.register-container input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.register-container button {
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.register-container button:hover {
+    background: #1d4ed8;
+}
+
+.register-container a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-error {
+    color: red;
+}
+
+.register-success {
+    color: green;
+}
+
+
+
+
+
+
 /* ---------- Selection ---------- */
 
 ::selection {
